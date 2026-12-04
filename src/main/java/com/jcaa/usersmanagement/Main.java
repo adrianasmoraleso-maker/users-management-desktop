@@ -18,6 +18,7 @@ public final class Main {
       new UserManagementCli(
               container.userController(),
               container.childController(),
+              container.reportController(),
               new ConsoleIO(scanner, System.out))
           .start();
     }
