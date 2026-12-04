@@ -19,6 +19,11 @@ public enum MenuOption {
   CREATE_CHILD(9, "Create child"),
   UPDATE_CHILD(10, "Update child"),
   DELETE_CHILD(11, "Delete child"),
+  REPORT_CHILD_DETAILS(12, "Report: child details by enrollment number (CEA 2)"),
+  REPORT_DAYS_EATEN(13, "Report: days a child ate in a month (CEA 9)"),
+  REPORT_MONTHLY_COST(14, "Report: monthly cost of a child (CEA 11)"),
+  REPORT_CHILDREN_ALLERGIES(15, "Report: children with allergies (CEA 12)"),
+  REPORT_ALLERGY_CATEGORY(16, "Report: children allergic to a category (CEA 39)"),
   EXIT(0, "Exit");
 
   private final int number;
