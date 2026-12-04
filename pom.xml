@@ -21,6 +21,10 @@
     <junit.version>5.11.4</junit.version>
     <mockito.version>5.15.2</mockito.version>
     <jacoco.version>0.8.11</jacoco.version>
+    <gson.version>2.11.0</gson.version>
+    <poi.version>5.4.1</poi.version>
+    <openpdf.version>2.0.3</openpdf.version>
+    <log4j.version>2.26.1</log4j.version>
   </properties>
 
   <dependencies>
@@ -104,6 +108,35 @@
       <groupId>org.slf4j</groupId>
       <artifactId>slf4j-simple</artifactId>
       <version>2.0.16</version>
+    </dependency>
+
+    <!-- Exportación de reportes: JSON (Gson), Excel (Apache POI) y PDF (OpenPDF) -->
+    <dependency>
+      <groupId>com.google.code.gson</groupId>
+      <artifactId>gson</artifactId>
+      <version>${gson.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.poi</groupId>
+      <artifactId>poi-ooxml</artifactId>
+      <version>${poi.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.github.librepdf</groupId>
+      <artifactId>openpdf</artifactId>
+      <version>${openpdf.version}</version>
+    </dependency>
+
+    <!-- Apache POI usa Log4j 2: se redirige a SLF4J para no mostrar avisos de configuración -->
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-api</artifactId>
+      <version>${log4j.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-to-slf4j</artifactId>
+      <version>${log4j.version}</version>
     </dependency>
   </dependencies>
 
