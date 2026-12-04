@@ -46,7 +46,9 @@ public final class ExportReportService implements ExportReportUseCase {
     } catch (final ReportExportException exception) {
       log.warning("[ExportReportService] " + FailureDescription.of(exception));
       return ExportOutcome.failed(format, FailureDescription.of(exception));
-    } catch (final RuntimeException exception) {
+    } catch (final RuntimeException | LinkageError exception) {
+      // LinkageError: una biblioteca de exportación faltante o incompatible (p. ej.
+      // NoClassDefFoundError) solo debe hacer fallar esta exportación, no cerrar la consola.
       log.warning("[ExportReportService] Unexpected error: " + exception);
       return ExportOutcome.failed(
               format, "Unexpected error while exporting: " + FailureDescription.of(exception));

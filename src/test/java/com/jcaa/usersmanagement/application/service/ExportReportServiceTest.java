@@ -71,6 +71,30 @@ class ExportReportServiceTest {
   }
 
   @Test
+  @DisplayName("a missing export library (LinkageError) fails only that export")
+  void shouldSurviveMissingLibrary() {
+    final ReportExportStrategy broken =
+        new ReportExportStrategy() {
+          @Override
+          public ExportFormat format() {
+            return ExportFormat.EXCEL;
+          }
+
+          @Override
+          public Path export(final ReportResult result, final Path outputDirectory) {
+            throw new NoClassDefFoundError("org/apache/poi/xssf/usermodel/XSSFWorkbook");
+          }
+        };
+    final ExportReportService service = new ExportReportService(List.of(broken), DIRECTORY);
+
+    final ExportOutcome outcome =
+        service.execute(new ExportReportCommand(RESULT, ExportFormat.EXCEL));
+
+    assertFalse(outcome.success());
+    assertTrue(outcome.message().contains("Unexpected error while exporting"));
+  }
+
+  @Test
   @DisplayName("reports a format without a registered strategy")
   void shouldReportMissingStrategy() {
     final ExportReportService service = new ExportReportService(List.of(), DIRECTORY);
