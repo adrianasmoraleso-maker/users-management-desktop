@@ -40,3 +40,9 @@ build/
 .idea/
 *.log
 
+
+### Configuración local con credenciales (nunca incluir en el repositorio) ###
+application-local.properties
+
+### Exportaciones de informes generados ###
+reports/

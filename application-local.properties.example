@@ -1,0 +1,36 @@
+# =====================================================================
+# Configuración local con mis credenciales REALES.
+#
+# IMPORTANTE: NUNCA se debe incluir application-local.properties en el control de versiones (ya está en .gitignore).
+#
+# Los valores definidos aquí tienen prioridad sobre los que se encuentran en src/main/resources/application.properties.
+# Cualquier clave también puede proporcionarse como variable de entorno: db.password -> DB_PASSWORD,
+# report.db.password -> REPORT_DB_PASSWORD, smtp.password -> SMTP_PASSWORD, etc.
+# =====================================================================
+
+# --- Local MySQL (users / children CRUD) ---
+db.host=localhost
+db.port=3306
+db.name=guarderia_app
+db.username=guarderia_app
+db.password= "contraseña"
+
+# --- Base de datos remota para las consultas de los informes (TiDB Cloud) ---
+report.db.host=gateway01.us-east-1.prod.aws.tidbcloud.com
+report.db.port=4000
+report.db.name=guarderia_reportes
+report.db.username="guarderia_reportes"
+report.db.password="contraseña"
+report.db.ssl.mode=VERIFY_IDENTITY
+
+# --- Proveedor SMTP (JavaMail) ---
+smtp.host=smtp.gmail.com
+smtp.port=587
+smtp.username="correo"
+smtp.password="contraseña"
+smtp.from.address="correo"
+smtp.from.name=Gestión de Usuarios
+
+# --- Destinatario de la notificación de informe (cuenta de prueba) ---
+report.notification.to="correo"
+report.notification.to.name="Usuario de Prueba"
